@@ -76,6 +76,39 @@ revoke all on public.clienti, public.appuntamenti from anon;
 revoke delete, truncate on public.clienti, public.appuntamenti from authenticated;
 grant select, insert, update on public.clienti, public.appuntamenti to authenticated;
 
+-- 5) Viste leggibili per guardare i dati dal Table Editor di Supabase
+--    (nome del cliente invece dell'id, data e ora italiane, euro). Rispettano le stesse regole (security_invoker).
+create or replace view public.vista_appuntamenti with (security_invoker = true) as
+select
+  to_char(to_timestamp(a.inizio / 1000.0) at time zone 'Europe/Rome', 'YYYY-MM-DD HH24:MI') as quando,
+  c.nome as cliente,
+  a.stato,
+  case when a."importoCent" is null then null else a."importoCent" / 100.0 end as euro,
+  a.metodo,
+  a.stimato,
+  a.id
+from public.appuntamenti a
+join public.clienti c on c.id = a."clienteId"
+where not a.deleted
+order by a.inizio desc;
+
+create or replace view public.vista_clienti with (security_invoker = true) as
+select
+  c.nome as cliente,
+  count(a.id) filter (where a.stato = 'completato') as tagli,
+  coalesce(sum(a."importoCent") filter (where a.stato = 'completato'), 0) / 100.0 as euro_totali,
+  to_char(to_timestamp(max(a.inizio) filter (where a.stato = 'completato') / 1000.0) at time zone 'Europe/Rome', 'YYYY-MM-DD') as ultima_visita,
+  c.note,
+  c.id
+from public.clienti c
+left join public.appuntamenti a on a."clienteId" = c.id and not a.deleted
+where not c.deleted
+group by c.id, c.nome, c.note
+order by tagli desc, c.nome;
+
+revoke all on public.vista_appuntamenti, public.vista_clienti from anon;
+grant select on public.vista_appuntamenti, public.vista_clienti to authenticated;
+
 commit;
 
 -- Controllo finale: deve mostrare 2 righe "solo utenti collegati"
