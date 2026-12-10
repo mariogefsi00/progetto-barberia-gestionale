@@ -64,3 +64,13 @@ test('esci cancella la sessione', async () => {
   esci();
   expect(sessioneAttiva()).toBe(false);
 });
+
+test('utente non confermato: messaggio che dice cosa fare', async () => {
+  const { f } = fetchFinto([() => ({ status: 400, json: { error_code: 'email_not_confirmed', msg: 'Email not confirmed' } })]);
+  await expect(accedi('io@example.com', 'x', f)).rejects.toThrow(/non confermato/);
+});
+
+test('senza rete: messaggio chiaro', async () => {
+  const f = (async () => { throw new TypeError('Failed to fetch'); }) as unknown as typeof fetch;
+  await expect(accedi('io@example.com', 'x', f)).rejects.toThrow(/connessione/);
+});

@@ -36,14 +36,23 @@ function salva(s: Sessione | null) {
 }
 
 async function chiediToken(tipo: 'password' | 'refresh_token', corpo: object, f: Fetch, adesso: Adesso): Promise<Sessione> {
-  const r = await f(`${SUPABASE_URL}/auth/v1/token?grant_type=${tipo}`, {
-    method: 'POST',
-    headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify(corpo),
-  });
-  const j = (await r.json()) as Partial<Sessione> & { expires_in?: number };
+  let r: Response;
+  try {
+    r = await f(`${SUPABASE_URL}/auth/v1/token?grant_type=${tipo}`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(corpo),
+    });
+  } catch {
+    throw new Error('Nessuna connessione: riprova quando c'è rete');
+  }
+  const j = (await r.json().catch(() => ({}))) as Partial<Sessione> & { expires_in?: number; error_code?: string };
   if (!r.ok || !j.access_token || !j.refresh_token) {
-    throw tipo === 'password' ? new Error('Email o password sbagliate') : new NonAutenticato();
+    if (tipo !== 'password') throw new NonAutenticato();
+    if (j.error_code === 'email_not_confirmed') {
+      throw new Error('Utente non confermato: su Supabase cancellalo e ricrealo spuntando "Auto Confirm User"');
+    }
+    throw new Error('Email o password sbagliate');
   }
   const s: Sessione = {
     access_token: j.access_token,
