@@ -44,7 +44,7 @@ async function chiediToken(tipo: 'password' | 'refresh_token', corpo: object, f:
       body: JSON.stringify(corpo),
     });
   } catch {
-    throw new Error('Nessuna connessione: riprova quando c'è rete');
+    throw new Error('Nessuna connessione: riprova quando c’è rete');
   }
   const j = (await r.json().catch(() => ({}))) as Partial<Sessione> & { expires_in?: number; error_code?: string };
   if (!r.ok || !j.access_token || !j.refresh_token) {
