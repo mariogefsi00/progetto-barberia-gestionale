@@ -1,0 +1,6 @@
+.superpowers/
+node_modules/
+dist/
+dati-privati/
+*.ics
+tsconfig.tsbuildinfo

@@ -1,0 +1,20 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100dvh; background: #05030a; color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+body { display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+body::before { content: ''; position: fixed; width: 340px; height: 340px; border-radius: 50%; background: #7b2ff7;
+  opacity: .45; filter: blur(70px); top: -110px; left: -120px; pointer-events: none; }
+.card { position: relative; width: min(380px, 100%); padding: 28px 22px; border-radius: 28px; text-align: center;
+  background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 8px 24px rgba(0,0,0,.35); }
+.icona { font-size: 40px; }
+.titolo { font-size: 28px; font-weight: 800; letter-spacing: -.5px; margin: 8px 0 6px; }
+.data { margin: 0; font-size: 17px; color: rgba(255,255,255,.85); }
+.data::first-letter { text-transform: uppercase; }
+.ora { margin: 4px 0 22px; font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bottone { display: block; padding: 15px; margin-top: 10px; border-radius: 16px; font-size: 17px; font-weight: 700;
+  color: #fff; text-decoration: none; background: #bf5af2; box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
+.secondario { background: rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); }
+.nota { margin: 16px 0 0; font-size: 13px; color: rgba(255,255,255,.45); }
