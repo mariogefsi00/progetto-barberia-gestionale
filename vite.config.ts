@@ -26,6 +26,8 @@ function icsStatici(): Plugin {
 
 export default defineConfig({
   base: '/progetto-barberia-gestionale/',
+  // il dev server cerca le dipendenze solo dalle due pagine dell'app (non da dist/ o .superpowers/)
+  optimizeDeps: { entries: ['index.html', 'evento.html'] },
   define: { __APP_VERSION__: JSON.stringify(process.env.npm_package_version ?? 'dev') },
   build: {
     rollupOptions: {

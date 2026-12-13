@@ -96,9 +96,8 @@ export default function NuovoAppuntamento({ modo: modoIniziale = 'nuovo', onChiu
       <ClienteInput valore={nome} onCambia={setNome} />
       <DataPicker inline valore={valore} onCambia={setInizio} />
       <OrarioPicker inline giorno={new Date(valore)} valore={valore} onCambia={setInizio} occupati={occupati} />
-      <div className="numero" style={{ textAlign: 'center', fontSize: 13, color: 'var(--testo-2)' }}>
-        <span style={{ textTransform: 'capitalize' }}>{format(valore, 'EEEE d MMMM', { locale: it })}</span>
-        {' · '}{format(valore, 'HH:mm')}–{format(valore + 30 * 60_000, 'HH:mm')}
+      <div className="numero prima-maiuscola" style={{ textAlign: 'center', fontSize: 13, color: 'var(--testo-2)' }}>
+        {format(valore, 'EEEE d MMMM', { locale: it })} · {format(valore, 'HH:mm')}–{format(valore + 30 * 60_000, 'HH:mm')}
       </div>
       {modo === 'giaFatto' && (
         <div style={{ opacity: nomeOk ? 1 : 0.4, pointerEvents: nomeOk ? 'auto' : 'none' }}>

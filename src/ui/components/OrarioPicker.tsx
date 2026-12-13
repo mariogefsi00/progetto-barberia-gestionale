@@ -27,7 +27,7 @@ export default function OrarioPicker({ giorno, valore, onCambia, occupati, inlin
   const oraOccupata = (h: number) => MINUTI.some((m) => occupati.some((o) => o === quando(h, m)));
 
   return (
-    <div className="picker">
+    <div className={inline ? "picker picker-inline" : "picker"}>
       {!inline && (
       <button type="button" className="picker-campo" aria-label={`Orario ${format(valore, 'HH:mm')}`} aria-expanded={aperto} onClick={() => setAperto(!aperto)}>
         <span className="picker-icona">🕒</span>

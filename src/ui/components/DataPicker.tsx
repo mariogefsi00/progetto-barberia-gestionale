@@ -28,7 +28,7 @@ export default function DataPicker({ valore, onCambia, inline }: Props) {
   };
 
   return (
-    <div className="picker">
+    <div className={inline ? "picker picker-inline" : "picker"}>
       {!inline && (
       <button
         type="button" className="picker-campo" aria-label={`Giorno ${format(valore, 'd MMMM', { locale: it })}`} aria-expanded={aperto}
@@ -41,9 +41,9 @@ export default function DataPicker({ valore, onCambia, inline }: Props) {
       {aperto && (
         <div className="picker-pannello glass">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-            <button type="button" className="chip" aria-label="Mese precedente" onClick={() => setMese(addMonths(mese, -1))}>‹</button>
+            <button type="button" className="chip freccia-mese" aria-label="Mese precedente" onClick={() => setMese(addMonths(mese, -1))}>‹</button>
             <span style={{ fontWeight: 700, textTransform: 'capitalize' }}>{format(mese, 'MMMM yyyy', { locale: it })}</span>
-            <button type="button" className="chip" aria-label="Mese successivo" onClick={() => setMese(addMonths(mese, 1))}>›</button>
+            <button type="button" className="chip freccia-mese" aria-label="Mese successivo" onClick={() => setMese(addMonths(mese, 1))}>›</button>
           </div>
           <div className="griglia-mese">
             {GIORNI.map((g, i) => <span key={i} className="etichetta" style={{ textAlign: 'center' }}>{g}</span>)}
