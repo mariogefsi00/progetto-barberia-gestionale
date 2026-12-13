@@ -33,11 +33,11 @@ export default function ScegliImporto({ onScelto: onSceltoProp, onAnnulla, testo
 
   if (fase.tipo === 'metodo') {
     return (
-      <div className="pills">
-        <button className="pill" aria-label="Indietro" onClick={() => setFase({ tipo: 'importo' })}>‹</button>
-        <span className="pill pill-on numero">{formatEuro(fase.cent)}</span>
-        <button className="pill" disabled={occupato} onClick={() => onScelto(fase.cent, 'contanti')}>Contanti</button>
-        <button className="pill" disabled={occupato} onClick={() => onScelto(fase.cent, 'carta')}>Carta</button>
+      <div className="importi" style={{ gridTemplateColumns: '0.7fr 1fr 1.5fr 1.5fr' }}>
+        <button aria-label="Indietro" onClick={() => setFase({ tipo: 'importo' })}>‹</button>
+        <span className="pill-on numero">{formatEuro(fase.cent)}</span>
+        <button disabled={occupato} onClick={() => onScelto(fase.cent, 'contanti')}>Contanti</button>
+        <button disabled={occupato} onClick={() => onScelto(fase.cent, 'carta')}>Carta</button>
       </div>
     );
   }
@@ -84,13 +84,13 @@ export default function ScegliImporto({ onScelto: onSceltoProp, onAnnulla, testo
   }
 
   return (
-    <div className="pills">
-      <button className="pill pill-free" disabled={occupato} onClick={() => onScelto(0, null)}>Free</button>
-      <button className="pill" onClick={() => setFase({ tipo: 'metodo', cent: 500 })}>5 €</button>
-      <button className="pill" onClick={() => setFase({ tipo: 'metodo', cent: 1000 })}>10 €</button>
-      <button className="pill" aria-label="Personalizza" onClick={() => { setTesto(''); setFase({ tipo: 'personalizza' }); }}>…</button>
+    <div className="importi" style={{ gridTemplateColumns: `repeat(${onAnnulla ? 5 : 4}, 1fr)` }}>
+      <button className="pill-free" disabled={occupato} onClick={() => onScelto(0, null)}>Free</button>
+      <button onClick={() => setFase({ tipo: 'metodo', cent: 500 })}>5 €</button>
+      <button onClick={() => setFase({ tipo: 'metodo', cent: 1000 })}>10 €</button>
+      <button aria-label="Personalizza" onClick={() => { setTesto(''); setFase({ tipo: 'personalizza' }); }}>…</button>
       {onAnnulla && (
-        <button className="pill pill-x" aria-label="Annullato" onClick={() => setFase({ tipo: 'conferma-x' })}>✕</button>
+        <button className="pill-x" aria-label="Annullato" onClick={() => setFase({ tipo: 'conferma-x' })}>✕</button>
       )}
     </div>
   );

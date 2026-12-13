@@ -10,12 +10,12 @@ interface Props {
   mostraData?: boolean;
 }
 
+/** Taglio passato da chiudere: vetro azzurro con "Nome · ora" e i pulsanti dell'importo su una riga. */
 export default function ChiudiTaglio({ app, nomeCliente, onFatto, mostraData }: Props) {
   return (
-    <div className="glass" style={{ padding: 14, marginBottom: 10 }}>
-      <div className="etichetta" style={{ color: 'var(--arancio)' }}>● Da completare</div>
-      <div style={{ fontSize: 17, fontWeight: 700, margin: '4px 0 10px' }}>
-        {nomeCliente} · <span className="numero">{format(app.inizio, mostraData ? 'd/M HH:mm' : 'HH:mm')}</span>
+    <div className="glass-acc" style={{ padding: '13px 13px 12px', marginBottom: 10 }}>
+      <div style={{ fontSize: 16, fontWeight: 700, margin: '0 2px 11px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        {nomeCliente} · <span className="numero">{format(app.inizio, mostraData ? 'd/M · HH:mm' : 'HH:mm')}</span>
       </div>
       <ScegliImporto
         onScelto={async (cent, metodo) => onFatto((await completaTaglio(app.id, cent, metodo)).salitoA)}
