@@ -4,7 +4,7 @@ Gestionale per barbieri: agenda, chiusura dei tagli con incasso, statistiche e c
 
 **[▶ Provala](https://mariogefsi00.github.io/progetto-barberia-gestionale/)** → tocca *Prova senza account*: si apre con dati di esempio, salvati solo sul tuo dispositivo.
 
-> La uso ogni giorno per i tagli che faccio: è nata da un bisogno reale ed è stata sviluppata con **[Claude Code](https://claude.com/claude-code)**.
+> Pensata per i barbieri che lavorano da soli e vogliono tenere sotto controllo agenda, clienti e incassi dal telefono. Sviluppata con **[Claude Code](https://claude.com/claude-code)**.
 
 ## Cosa fa
 
@@ -50,4 +50,4 @@ npm run build
 
 ### English
 
-**Barber Manager** is an offline-first PWA for barbers: daily agenda, one-tap checkout of each haircut, revenue analytics and a client loyalty ranking. Local IndexedDB copy with an outbox that syncs to Supabase (Postgres + RLS, soft deletes, incremental pull by `updated_at`). Built with React, TypeScript and Vite, 150+ tests, developed with Claude Code and used daily in real life. **[Try the demo](https://mariogefsi00.github.io/progetto-barberia-gestionale/)** → *Prova senza account*.
+**Barber Manager** is an offline-first PWA for barbers: daily agenda, one-tap checkout of each haircut, revenue analytics and a client loyalty ranking. Local IndexedDB copy with an outbox that syncs to Supabase (Postgres + RLS, soft deletes, incremental pull by `updated_at`). Built with React, TypeScript and Vite, 150+ tests, developed with Claude Code. **[Try the demo](https://mariogefsi00.github.io/progetto-barberia-gestionale/)** → *Prova senza account*.
