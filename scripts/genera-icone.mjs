@@ -1,4 +1,4 @@
-// Genera le icone dell'app (sfondo nero, alone viola, G bianca, palo da barbiere).
+// Genera le icone dell app (sfondo nero, alone azzurro, B bianca, palo da barbiere).
 import sharp from 'sharp';
 import { mkdirSync } from 'node:fs';
 
@@ -6,8 +6,8 @@ const svg = (size, pad = 0) => `
 <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
   <defs>
     <radialGradient id="a" cx="25%" cy="15%" r="80%">
-      <stop offset="0" stop-color="#7b2ff7" stop-opacity=".95"/>
-      <stop offset=".55" stop-color="#2a0f4a" stop-opacity=".6"/>
+      <stop offset="0" stop-color="#1e8fc4" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#0b2f44" stop-opacity=".65"/>
       <stop offset="1" stop-color="#05030a"/>
     </radialGradient>
     <pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -18,7 +18,7 @@ const svg = (size, pad = 0) => `
   <rect width="512" height="512" fill="#05030a"/>
   <rect width="512" height="512" fill="url(#a)"/>
   <g transform="translate(${pad} ${pad}) scale(${(512 - 2 * pad) / 512})">
-    <text x="215" y="355" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="300" fill="#fff">G</text>
+    <text x="215" y="355" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="300" fill="#fff">B</text>
     <rect x="370" y="130" width="46" height="250" rx="23" fill="url(#p)" stroke="rgba(255,255,255,.35)" stroke-width="5"/>
   </g>
 </svg>`;

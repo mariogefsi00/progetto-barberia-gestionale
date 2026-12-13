@@ -44,8 +44,8 @@ export default defineConfig({
         navigateFallbackDenylist: [/evento\.html/, /\/t\/\d+\.ics$/],
       },
       manifest: {
-        name: 'Goffi Barbershop',
-        short_name: 'Goffi',
+        name: 'Barber Manager',
+        short_name: 'Barber',
         lang: 'it',
         display: 'standalone',
         orientation: 'portrait',

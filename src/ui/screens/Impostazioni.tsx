@@ -124,7 +124,7 @@ export default function Impostazioni() {
       {msg && <div className={msg.errore ? 'errore' : ''} style={{ textAlign: 'center' }}>{msg.testo}</div>}
 
       <div style={{ textAlign: 'center', color: 'var(--testo-3)', fontSize: 12 }}>
-        Goffi Barbershop · v{__APP_VERSION__}
+        Barber Manager · v{__APP_VERSION__}
         <br />I dati restano solo su questo telefono.
       </div>
     </div>

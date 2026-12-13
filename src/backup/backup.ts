@@ -19,7 +19,7 @@ export async function esportaBackup(): Promise<FileBackup> {
 }
 
 export function nomeFileBackup(t: number): string {
-  return `goffi-backup-${format(t, 'yyyy-MM-dd')}.json`;
+  return `barber-manager-backup-${format(t, 'yyyy-MM-dd')}.json`;
 }
 
 const isStr = (v: unknown): v is string => typeof v === 'string';

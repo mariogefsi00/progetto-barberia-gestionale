@@ -18,7 +18,7 @@ export interface VoceCoda {
   t: number;
 }
 
-export class GoffiDB extends Dexie {
+export class BarberDB extends Dexie {
   clienti!: EntityTable<Cliente, 'id'>;
   appuntamenti!: EntityTable<Appuntamento, 'id'>;
   meta!: EntityTable<Meta, 'chiave'>;
@@ -36,7 +36,7 @@ export class GoffiDB extends Dexie {
   }
 }
 
-export const db = new GoffiDB();
+export const db = new BarberDB();
 
 /** Registra una modifica da inviare al server. Va chiamata dentro una transazione che include db.coda. */
 export function accoda(tabella: Tabella, id: string, op: VoceCoda['op']): Promise<string> {

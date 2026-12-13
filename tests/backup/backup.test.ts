@@ -59,5 +59,5 @@ describe('file non validi non toccano i dati', () => {
 });
 
 test('nomeFileBackup', () => {
-  expect(nomeFileBackup(t0)).toBe('goffi-backup-2026-11-17.json');
+  expect(nomeFileBackup(t0)).toBe('barber-manager-backup-2026-11-17.json');
 });
