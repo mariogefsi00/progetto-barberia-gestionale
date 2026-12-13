@@ -51,8 +51,8 @@ export default defineConfig({
         lang: 'it',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#000000',
-        theme_color: '#000000',
+        background_color: '#090b0d',
+        theme_color: '#090b0d',
         start_url: '/progetto-barberia-gestionale/',
         scope: '/progetto-barberia-gestionale/',
         icons: [
