@@ -14,16 +14,30 @@ import Sheet from './ui/components/Sheet';
 import Accesso from './ui/screens/Accesso';
 import { accedi, sessioneAttiva } from './sync/auth';
 import { avviaSincronizzazione, controllo, useStatoSync } from './sync/controllo';
+import { impostaDemo, inDemo } from './demo/modalita';
+import { popolaDemo } from './demo/popola';
 
 export default function App() {
+  const demo = inDemo();
   const [dentro, setDentro] = useState(sessioneAttiva);
   const sync = useStatoSync();
   useEffect(() => {
-    if (dentro) avviaSincronizzazione();
-  }, [dentro]);
+    if (demo) popolaDemo();
+    else if (dentro) avviaSincronizzazione();
+  }, [dentro, demo]);
 
-  if (!dentro || sync.fase === 'accesso') {
-    return <Accesso accedi={accedi} sincronizza={() => controllo.sincronizzaOra()} onEntrato={() => setDentro(true)} />;
+  if (!demo && (!dentro || sync.fase === 'accesso')) {
+    return (
+      <Accesso
+        accedi={accedi}
+        sincronizza={() => controllo.sincronizzaOra()}
+        onEntrato={() => setDentro(true)}
+        onDemo={() => {
+          impostaDemo(true);
+          location.reload();
+        }}
+      />
+    );
   }
   return <AppDentro />;
 }

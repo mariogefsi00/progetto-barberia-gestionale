@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { Appuntamento, Cliente } from '../domain/types';
+import { inDemo } from '../demo/modalita';
 
 export interface Meta {
   chiave: string;
@@ -24,7 +25,8 @@ export class GoffiDB extends Dexie {
   coda!: EntityTable<VoceCoda, 'chiave'>;
 
   constructor() {
-    super('goffi');
+    // in demo un database a parte: i dati veri non vengono mai toccati
+    super(inDemo() ? 'barber-demo' : 'goffi');
     this.version(1).stores({
       clienti: 'id, nomeNorm',
       appuntamenti: 'id, clienteId, inizio, stato',

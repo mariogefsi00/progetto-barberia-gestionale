@@ -9,6 +9,7 @@ import { useConferma } from '../components/Conferma';
 import { controllo, useStatoSync } from '../../sync/controllo';
 import { esci } from '../../sync/auth';
 import { db } from '../../db/db';
+import { impostaDemo, inDemo } from '../../demo/modalita';
 
 export default function Impostazioni() {
   const ultimo = useLiveQuery(() => getUltimoBackup(), []);
@@ -60,6 +61,25 @@ export default function Impostazioni() {
 
   return (
     <div style={{ display: 'grid', gap: 12 }}>
+      {inDemo() ? (
+        <div className="glass" style={{ padding: 16 }}>
+          <div style={{ fontWeight: 700, fontSize: 17 }}>Modalità demo</div>
+          <div style={{ color: 'var(--testo-2)', fontSize: 14, margin: '4px 0 12px' }}>
+            Stai provando l'app con dati di esempio, salvati solo su questo dispositivo.
+          </div>
+          <button
+            className="bottone bottone-secondario"
+            onClick={async () => {
+              impostaDemo(false);
+              await db.delete();
+              location.reload();
+            }}
+          >
+            Esci dalla demo
+          </button>
+        </div>
+      ) : (
+        <>
       <div className="glass" style={{ padding: 16 }}>
         <div style={{ fontWeight: 700, fontSize: 17 }}>🔄 Supabase</div>
         <div style={{ color: sync.fase === 'offline' ? 'var(--arancio)' : 'var(--testo-2)', fontSize: 14, margin: '4px 0 12px' }}>
@@ -70,6 +90,8 @@ export default function Impostazioni() {
           <button className="bottone bottone-pericolo" onClick={disconnetti}>Esci</button>
         </div>
       </div>
+        </>
+      )}
 
       <div className="glass" style={{ padding: 16 }}>
         <div style={{ fontWeight: 700, fontSize: 17 }}>☁️ Backup</div>

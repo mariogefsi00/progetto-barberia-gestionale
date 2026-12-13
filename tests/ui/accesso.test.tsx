@@ -38,3 +38,10 @@ test('scaricamento fallito (es. senza rete): entra comunque con un avviso', asyn
   await userEvent.click(screen.getByRole('button', { name: 'Entra' }));
   await waitFor(() => expect(onEntrato).toHaveBeenCalled());
 });
+
+test('Prova senza account apre la demo', async () => {
+  const onDemo = vi.fn();
+  render(<Accesso accedi={async () => {}} sincronizza={async () => {}} onEntrato={() => {}} onDemo={onDemo} />);
+  await userEvent.click(screen.getByRole('button', { name: 'Prova senza account' }));
+  expect(onDemo).toHaveBeenCalled();
+});
