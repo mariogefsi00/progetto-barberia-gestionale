@@ -1,7 +1,7 @@
-import { format, isSameDay } from 'date-fns';
+import { addDays, format, isSameDay, startOfWeek } from 'date-fns';
 import { it } from 'date-fns/locale';
 import { useState } from 'react';
-import { calcolaStatistiche, incassiPerGiorno } from '../../domain/statistiche';
+import { calcolaStatistiche, confrontoPeriodo, incassiPerGiorno } from '../../domain/statistiche';
 import { formatEuro } from '../../domain/soldi';
 import type { Periodo } from '../../domain/types';
 import { useDati, useOra } from '../hooks';
@@ -27,7 +27,7 @@ function Grafico({ dati, ora, mese }: { dati: { giorno: number; cent: number }[]
         return (
           <g key={d.giorno}>
             <rect x={x} y={H - h} width={bw} height={h} rx={Math.min(4, bw / 2)}
-              fill={oggi ? '#e8c8ff' : d.cent === 0 ? 'rgba(255,255,255,.12)' : '#bf5af2'}>
+              fill={oggi ? '#5ad1ff' : d.cent === 0 ? 'rgba(255,255,255,.1)' : 'rgba(90,209,255,.38)'}>
               <title>{`${format(d.giorno, 'd MMM', { locale: it })}: ${formatEuro(d.cent)}`}</title>
             </rect>
             {etichetta && (
@@ -49,61 +49,56 @@ export default function Incassi({ ora: oraFissa }: { ora?: number }) {
   const s = calcolaStatistiche(apps, periodo, ora);
   const media = s.tagli ? formatEuro(Math.round(s.incassoCent / s.tagli)) : '—';
 
+  const confronto = confrontoPeriodo(apps, periodo, ora);
+  const rif = { oggi: `vs ${format(ora, 'EEEE', { locale: it })} scorso`, settimana: 'vs settimana scorsa', mese: 'vs mese scorso', sempre: '' }[periodo];
+  const intervallo = {
+    oggi: format(ora, 'EEEE d MMMM', { locale: it }),
+    settimana: (() => {
+      const l = startOfWeek(ora, { weekStartsOn: 1 });
+      return `${format(l, 'd')} – ${format(addDays(l, 6), 'd MMMM', { locale: it })}`;
+    })(),
+    mese: format(ora, 'MMMM yyyy', { locale: it }),
+    sempre: 'Da sempre',
+  }[periodo];
+
   return (
     <>
-      <h1 className="titolo" style={{ margin: '0 4px 12px' }}>Incassi</h1>
-      <div className="glass" style={{ display: 'flex', padding: 4, borderRadius: 16 }}>
+      <h1 className="titolo" style={{ margin: '6px 2px 12px' }}>Incassi</h1>
+      <div className="segmenti" role="group" aria-label="Periodo">
         {PERIODI.map((p) => (
-          <button
-            key={p.id}
-            aria-pressed={periodo === p.id}
-            onClick={() => setPeriodo(p.id)}
-            style={{
-              flex: 1, padding: '9px 0', borderRadius: 12, fontSize: 14, fontWeight: 600,
-              background: periodo === p.id ? 'rgba(255,255,255,.18)' : 'transparent',
-              boxShadow: periodo === p.id ? 'inset 0 1px 0 rgba(255,255,255,.3)' : 'none',
-            }}
-          >
-            {p.nome}
-          </button>
+          <button key={p.id} aria-pressed={periodo === p.id} onClick={() => setPeriodo(p.id)}>{p.nome}</button>
         ))}
       </div>
 
-      <div className="glass-acc" style={{ padding: '16px 18px', marginTop: 12 }}>
-        <div style={{ fontSize: 13, fontWeight: 600, opacity: 0.85 }}>TOTALE INCASSATO</div>
-        <div data-testid="totale" className="numero" style={{ fontSize: 42, fontWeight: 800, letterSpacing: -1.5 }}>
+      <div className="glass" style={{ padding: '15px 16px', marginTop: 12 }}>
+        <div style={{ fontSize: 13, color: 'var(--testo-2)', textTransform: 'capitalize' }}>{intervallo}</div>
+        <div data-testid="totale" className="numero acc" style={{ fontSize: 40, fontWeight: 700, letterSpacing: -1.4 }}>
           {formatEuro(s.incassoCent)}
         </div>
-      </div>
-
-      <div style={{ display: 'flex', gap: 10, marginTop: 10 }}>
-        <div className="glass" style={{ flex: 1, padding: 14 }}>
-          <div className="etichetta">Tagli</div>
-          <div data-testid="tagli" className="numero" style={{ fontSize: 26, fontWeight: 800 }}>{s.tagli}</div>
-        </div>
-        <div className="glass" style={{ flex: 1, padding: 14 }}>
-          <div className="etichetta">Media a taglio</div>
-          <div data-testid="media" className="numero" style={{ fontSize: 26, fontWeight: 800 }}>{media}</div>
-        </div>
-      </div>
-
-      <div className="glass lista" style={{ marginTop: 10 }}>
-        <div className="riga"><span className="nome">💵 Contanti</span><span className="numero">{formatEuro(s.contantiCent)}</span></div>
-        <div className="riga"><span className="nome">💳 Carta</span><span className="numero">{formatEuro(s.cartaCent)}</span></div>
-        {s.stimatoCent > 0 && (
-          <div className="riga">
-            <span className="nome" style={{ color: 'var(--testo-2)' }}>📜 Stimato (storico)</span>
-            <span data-testid="stimato" className="numero" style={{ color: 'var(--testo-2)' }}>{formatEuro(s.stimatoCent)}</span>
+        {confronto && (
+          <div className={`numero ${confronto.delta > 0 ? 'su' : confronto.delta < 0 ? 'giu' : ''}`} style={{ fontSize: 12, color: confronto.delta === 0 ? 'var(--testo-2)' : undefined }}>
+            {confronto.delta === 0 ? `= ${rif.replace('vs', 'come')}` : `${confronto.delta > 0 ? '▲' : '▼'} ${formatEuro(Math.abs(confronto.delta))} ${rif}`}
+          </div>
+        )}
+        {(periodo === 'settimana' || periodo === 'mese') && (
+          <div style={{ marginTop: 14 }}>
+            <Grafico dati={incassiPerGiorno(apps, periodo, ora)} ora={ora} mese={periodo === 'mese'} />
           </div>
         )}
       </div>
 
-      {(periodo === 'settimana' || periodo === 'mese') && (
-        <div className="glass" style={{ padding: 14, marginTop: 10 }}>
-          <div className="etichetta" style={{ marginBottom: 10 }}>Per giorno</div>
-          <Grafico dati={incassiPerGiorno(apps, periodo, ora)} ora={ora} mese={periodo === 'mese'} />
-        </div>
-      )}
+      <div className="glass lista" style={{ marginTop: 12 }}>
+        <div className="riga"><span className="nome">Tagli</span><b data-testid="tagli" className="numero">{s.tagli}</b></div>
+        <div className="riga"><span className="nome">Media a taglio</span><b data-testid="media" className="numero">{media}</b></div>
+        <div className="riga"><span className="nome">Contanti</span><b className="numero">{formatEuro(s.contantiCent)}</b></div>
+        <div className="riga"><span className="nome">Carta</span><b className="numero">{formatEuro(s.cartaCent)}</b></div>
+        {s.stimatoCent > 0 && (
+          <div className="riga">
+            <span className="nome" style={{ color: 'var(--testo-2)' }}>Stimato (storico)</span>
+            <b data-testid="stimato" className="numero" style={{ color: 'var(--testo-2)' }}>{formatEuro(s.stimatoCent)}</b>
+          </div>
+        )}
+      </div>
     </>
   );
 }
