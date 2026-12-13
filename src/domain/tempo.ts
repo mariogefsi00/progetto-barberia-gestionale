@@ -34,9 +34,3 @@ export function quartiDelGiorno(giorno: Date): number[] {
   return out;
 }
 
-const GIORNI_BACKUP = 30;
-
-/** Vero se il backup non è mai stato fatto o ha più di 30 giorni. */
-export function backupScaduto(ultimo: number | null, ora: number): boolean {
-  return ultimo === null || ora - ultimo > GIORNI_BACKUP * 86_400_000;
-}

@@ -35,11 +35,3 @@ describe('quartiDelGiorno', () => {
   test('giorno normale: 96 quarti', () => expect(quartiDelGiorno(new Date(2026, 10, 17))).toHaveLength(96));
 });
 
-import { backupScaduto } from '../../src/domain/tempo';
-describe('backupScaduto', () => {
-  const ora = new Date(2026, 10, 17, 12, 0).getTime();
-  const giorni = (n: number) => ora - n * 86_400_000;
-  test('mai fatto', () => expect(backupScaduto(null, ora)).toBe(true));
-  test('31 giorni fa', () => expect(backupScaduto(giorni(31), ora)).toBe(true));
-  test('29 giorni fa', () => expect(backupScaduto(giorni(29), ora)).toBe(false));
-});

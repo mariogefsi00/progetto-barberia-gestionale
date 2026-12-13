@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { db } from '../../src/db/db';
-import * as repo from '../../src/db/repo';
 import Impostazioni from '../../src/ui/screens/Impostazioni';
 
 beforeEach(async () => {
