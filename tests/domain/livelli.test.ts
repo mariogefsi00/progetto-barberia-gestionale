@@ -26,3 +26,12 @@ test('salitoDiLivello', () => {
   expect(salitoDiLivello(0, 1)?.id).toBe('nuovo');
   expect(salitoDiLivello(10, 9)).toBeNull();
 });
+
+import { iniziali } from '../../src/domain/nomi';
+
+test('iniziali per l\'avatar', () => {
+  expect(iniziali('Marco Rossi')).toBe('MR');
+  expect(iniziali('ciri')).toBe('CI');
+  expect(iniziali('Riccardo amico Giovi')).toBe('RA');
+  expect(iniziali('  ')).toBe('?');
+});

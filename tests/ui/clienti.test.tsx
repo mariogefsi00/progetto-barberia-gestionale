@@ -27,7 +27,7 @@ test('lista ordinata per tagli con emoji e numero', async () => {
 test('scheda mostra quanto manca al prossimo livello', async () => {
   render(<Clienti />);
   await userEvent.click(await screen.findByRole('button', { name: /Marco/ }));
-  expect(await screen.findByText('ancora 7 tagli per 💈 Fedele')).toBeInTheDocument();
+  expect(await screen.findByText(/ancora 7 tagli per 💈 Fedele/)).toBeInTheDocument();
 });
 
 test('unire Marco in Luca', async () => {

@@ -7,6 +7,7 @@ import { aggiornaNoteCliente, eliminaCliente, rinominaCliente, unisciClienti } f
 import { livelloPer, prossimoLivello } from '../../domain/livelli';
 import { formatEuro } from '../../domain/soldi';
 import { statsCliente } from '../../domain/statistiche';
+import { iniziali } from '../../domain/nomi';
 import { useConferma } from '../components/Conferma';
 
 const METODO: Record<string, string> = { contanti: 'contanti', carta: 'carta', nonSpecificato: 'stimato' };
@@ -93,31 +94,37 @@ export default function SchedaCliente({ clienteId, onChiudi }: { clienteId: stri
 
   return (
     <div style={{ display: 'grid', gap: 12 }}>
-      <div className="glass-acc" style={{ padding: 16, display: 'flex', alignItems: 'center', gap: 14 }}>
-        <span style={{ fontSize: 40 }}>{l?.emoji ?? '🙂'}</span>
-        <div>
-          <div style={{ fontSize: 20, fontWeight: 800 }}>{l?.nome ?? 'Nessun taglio'}</div>
-          <div style={{ fontSize: 14, opacity: 0.9 }}>
-            {p ? `ancora ${p.mancano} ${p.mancano === 1 ? 'taglio' : 'tagli'} per ${p.livello.emoji} ${p.livello.nome}` : 'Livello massimo 👑'}
-          </div>
+      <div className="sheet-azioni" style={{ justifyContent: 'flex-end', margin: 0 }}>
+        <button className="pill pill-on" onClick={onChiudi}>Fine</button>
+      </div>
+      <div style={{ textAlign: 'center' }}>
+        <span className={`avatar ${s.tagli ? '' : 'avatar-grigio'}`} style={{ width: 72, height: 72, margin: '0 auto', fontSize: 24 }}>{iniziali(cliente.nome)}</span>
+        <div style={{ fontSize: 22, fontWeight: 700, marginTop: 10, letterSpacing: -0.3 }}>{cliente.nome}</div>
+        <div style={{ fontSize: 13, color: 'var(--testo-2)', marginTop: 2 }}>
+          {l ? `${l.emoji} ${l.nome}` : 'Nessun taglio'}
+          {' · '}
+          {p ? `ancora ${p.mancano} ${p.mancano === 1 ? 'taglio' : 'tagli'} per ${p.livello.emoji} ${p.livello.nome}` : 'Livello massimo 👑'}
+        </div>
+        <div className="barretta" style={{ margin: '12px 48px 0' }}>
+          <i style={{ width: `${p ? ((s.tagli - (l?.min ?? 0)) / (p.livello.min - (l?.min ?? 0))) * 100 : 100}%` }} />
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 8 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginTop: 4 }}>
         {[
           ['Tagli', String(s.tagli)],
           ['Speso', formatEuro(s.spesoCent)],
           ['Ultima', s.ultimaVisita ? format(s.ultimaVisita, 'd MMM yy', { locale: it }) : '—'],
         ].map(([k, v]) => (
-          <div key={k} className="glass" style={{ flex: 1, padding: 12 }}>
-            <div className="etichetta">{k}</div>
-            <div className="numero" style={{ fontSize: 18, fontWeight: 800 }}>{v}</div>
+          <div key={k} className="glass" style={{ padding: '10px 12px', borderRadius: 16 }}>
+            <div style={{ fontSize: 12, color: 'var(--testo-2)' }}>{k}</div>
+            <div className="numero" style={{ fontSize: 17, fontWeight: 700, whiteSpace: 'nowrap' }}>{v}</div>
           </div>
         ))}
       </div>
 
       <label>
-        <div className="etichetta" style={{ marginBottom: 6 }}>Nome</div>
+        <div className="etichetta" style={{ margin: '0 6px 7px' }}>Nome</div>
         <input className="campo" value={nome}
           onChange={(e) => {
             setNome(e.target.value);
@@ -127,13 +134,13 @@ export default function SchedaCliente({ clienteId, onChiudi }: { clienteId: stri
         {erroreNome && <div className="errore">{erroreNome}</div>}
       </label>
       <label>
-        <div className="etichetta" style={{ marginBottom: 6 }}>Note</div>
+        <div className="etichetta" style={{ margin: '0 6px 7px' }}>Note</div>
         <textarea className="campo" placeholder="Es. sfumatura alta, n.2 ai lati" value={note}
           onChange={(e) => { setNote(e.target.value); aggiornaNoteCliente(cliente.id, e.target.value); }} />
       </label>
 
       <div>
-        <div className="etichetta" style={{ marginBottom: 6 }}>Storico</div>
+        <div className="etichetta" style={{ margin: '0 6px 7px' }}>Storico</div>
         <div className="glass lista">
           {storico.length === 0 && <div className="vuoto">Nessun taglio</div>}
           {storico.map((a) => (
