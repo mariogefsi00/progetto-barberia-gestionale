@@ -14,7 +14,8 @@ import { format } from 'date-fns';
 import { it } from 'date-fns/locale';
 
 interface Props {
-  modo: 'nuovo' | 'giaFatto';
+  /** scheda iniziale: Da fare (nuovo) o Già fatto */
+  modo?: 'nuovo' | 'giaFatto';
   onChiudi: () => void;
   onFesta?: (l: Livello, nome: string) => void;
   /** giorno proposto (default: oggi) */
@@ -34,7 +35,8 @@ function orarioDefault(modo: Props['modo'], ora: number, giorno: Date, occupati:
   return prossimoSlotLibero(base, occupati);
 }
 
-export default function NuovoAppuntamento({ modo, onChiudi, onFesta, giorno, ora = Date.now() }: Props) {
+export default function NuovoAppuntamento({ modo: modoIniziale = 'nuovo', onChiudi, onFesta, giorno, ora = Date.now() }: Props) {
+  const [modo, setModo] = useState(modoIniziale);
   const g0 = giorno ?? new Date(ora);
   const [nome, setNome] = useState('');
   const [inizio, setInizio] = useState<number | null>(null);
@@ -78,16 +80,29 @@ export default function NuovoAppuntamento({ modo, onChiudi, onFesta, giorno, ora
 
   return (
     <div style={{ display: 'grid', gap: 12 }}>
-      <ClienteInput valore={nome} onCambia={setNome} />
-      <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-        <DataPicker valore={valore} onCambia={setInizio} />
-        <OrarioPicker giorno={new Date(valore)} valore={valore} onCambia={setInizio} occupati={occupati} />
+      <div className="sheet-azioni">
+        <button className="pill" onClick={onChiudi}>Annulla</button>
+        {modo === 'nuovo' && (
+          <button className="pill pill-on" disabled={!nomeOk || occupato} style={{ opacity: nomeOk ? 1 : 0.45 }} onClick={salvaNuovo}>
+            Aggiungi
+          </button>
+        )}
       </div>
-      {modo === 'nuovo' ? (
-        <button className="bottone" disabled={!nomeOk || occupato} onClick={salvaNuovo}>Salva</button>
-      ) : (
+      <h2 className="titolo" style={{ fontSize: 26 }}>{modo === 'nuovo' ? 'Nuovo appuntamento' : 'Taglio già fatto'}</h2>
+      <div className="segmenti" role="group" aria-label="Tipo">
+        <button aria-pressed={modo === 'nuovo'} onClick={() => { setModo('nuovo'); setInizio(null); }}>Da fare</button>
+        <button aria-pressed={modo === 'giaFatto'} onClick={() => { setModo('giaFatto'); setInizio(null); }}>Già fatto</button>
+      </div>
+      <ClienteInput valore={nome} onCambia={setNome} />
+      <DataPicker inline valore={valore} onCambia={setInizio} />
+      <OrarioPicker inline giorno={new Date(valore)} valore={valore} onCambia={setInizio} occupati={occupati} />
+      <div className="numero" style={{ textAlign: 'center', fontSize: 13, color: 'var(--testo-2)' }}>
+        <span style={{ textTransform: 'capitalize' }}>{format(valore, 'EEEE d MMMM', { locale: it })}</span>
+        {' · '}{format(valore, 'HH:mm')}–{format(valore + 30 * 60_000, 'HH:mm')}
+      </div>
+      {modo === 'giaFatto' && (
         <div style={{ opacity: nomeOk ? 1 : 0.4, pointerEvents: nomeOk ? 'auto' : 'none' }}>
-          <div className="etichetta" style={{ marginBottom: 8 }}>Quanto ha pagato?</div>
+          <div className="etichetta" style={{ margin: '4px 6px 8px' }}>Quanto ha pagato?</div>
           <ScegliImporto
             onScelto={async (cent, metodo) => {
               const { salitoA } = await aggiungiTaglioGiaFatto(nome, valore, cent, metodo);

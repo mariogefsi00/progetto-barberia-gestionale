@@ -93,7 +93,7 @@ export default function SchedaCliente({ clienteId, onChiudi }: { clienteId: stri
 
   return (
     <div style={{ display: 'grid', gap: 12 }}>
-      <div className="glass-viola" style={{ padding: 16, display: 'flex', alignItems: 'center', gap: 14 }}>
+      <div className="glass-acc" style={{ padding: 16, display: 'flex', alignItems: 'center', gap: 14 }}>
         <span style={{ fontSize: 40 }}>{l?.emoji ?? '🙂'}</span>
         <div>
           <div style={{ fontSize: 20, fontWeight: 800 }}>{l?.nome ?? 'Nessun taglio'}</div>

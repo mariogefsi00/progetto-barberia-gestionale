@@ -12,7 +12,6 @@ import { daCompletare } from '../../domain/tempo';
 import Sheet from '../components/Sheet';
 import { useConferma } from '../components/Conferma';
 import { useDati, useOra } from '../hooks';
-import NuovoAppuntamento from './NuovoAppuntamento';
 
 const METODO: Record<string, string> = { contanti: 'contanti', carta: 'carta', nonSpecificato: 'stimato' };
 
@@ -26,7 +25,6 @@ export default function Agenda({ onFesta }: { onFesta: (l: Livello, nome: string
   const ora = useOra();
   const { apps, clienti } = useDati();
   const [giorno, setGiorno] = useState(() => startOfDay(ora));
-  const [nuovo, setNuovo] = useState<'nuovo' | 'giaFatto' | null>(null);
   const [scelto, setScelto] = useState<Appuntamento | null>(null);
   const [spostaA, setSpostaA] = useState<number | null>(null);
   const { chiedi, conferma } = useConferma();
@@ -40,65 +38,61 @@ export default function Agenda({ onFesta }: { onFesta: (l: Livello, nome: string
 
   return (
     <>
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', margin: '0 4px 10px' }}>
-        <h1 className="titolo" style={{ textTransform: 'capitalize' }}>{format(giorno, 'MMMM yyyy', { locale: it })}</h1>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', margin: '6px 2px 12px' }}>
+        <h1 className="titolo" style={{ textTransform: 'capitalize' }}>{format(giorno, 'MMMM', { locale: it })}</h1>
         {!isSameDay(giorno, ora) && (
           <button className="pill" onClick={() => setGiorno(startOfDay(ora))}>Oggi</button>
         )}
       </div>
 
-      <div className="glass" style={{ display: 'flex', alignItems: 'center', padding: 6, gap: 2 }}>
-        <button className="pill" aria-label="Settimana precedente" style={{ padding: '8px 10px' }} onClick={() => setGiorno(addDays(giorno, -7))}>‹</button>
+      <div className="glass" style={{ display: 'grid', gridTemplateColumns: '28px repeat(7, 1fr) 28px', alignItems: 'center', padding: '8px 4px', borderRadius: 18 }}>
+        <button aria-label="Settimana precedente" className="acc" style={{ fontSize: 20, height: 40 }} onClick={() => setGiorno(addDays(giorno, -7))}>‹</button>
         {settimana.map((d) => {
           const sel = isSameDay(d, giorno);
           const oggi = isSameDay(d, ora);
           return (
-            <button
-              key={d.getTime()}
-              onClick={() => setGiorno(d)}
-              aria-pressed={sel}
-              style={{
-                flex: 1, padding: '6px 0', borderRadius: 14, textAlign: 'center',
-                background: sel ? 'var(--viola)' : 'transparent',
-                color: oggi && !sel ? 'var(--viola-chiaro)' : undefined,
-              }}
-            >
-              <div style={{ fontSize: 10, fontWeight: 600, opacity: 0.7, textTransform: 'uppercase' }}>{format(d, 'EEEEE', { locale: it })}</div>
-              <div className="numero" style={{ fontSize: 17, fontWeight: 700 }}>{format(d, 'd')}</div>
-              <div style={{ height: 5, display: 'flex', justifyContent: 'center' }}>
-                {conAppuntamenti(d) && <span style={{ width: 4, height: 4, borderRadius: 2, background: sel ? '#fff' : 'var(--viola-chiaro)' }} />}
+            <button key={d.getTime()} onClick={() => setGiorno(d)} aria-pressed={sel} style={{ textAlign: 'center' }}>
+              <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--testo-3)', textTransform: 'uppercase' }}>{format(d, 'EEEEE', { locale: it })}</div>
+              <div
+                className="numero"
+                style={{
+                  width: 32, height: 32, margin: '4px auto 3px', borderRadius: '50%',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15, fontWeight: 600,
+                  background: sel ? 'var(--acc)' : 'transparent',
+                  color: sel ? 'var(--acc-testo)' : oggi ? 'var(--acc)' : undefined,
+                }}
+              >
+                {format(d, 'd')}
+              </div>
+              <div style={{ height: 4, display: 'flex', justifyContent: 'center' }}>
+                {conAppuntamenti(d) && !sel && <span style={{ width: 4, height: 4, borderRadius: 2, background: 'var(--testo-3)' }} />}
               </div>
             </button>
           );
         })}
-        <button className="pill" aria-label="Settimana successiva" style={{ padding: '8px 10px' }} onClick={() => setGiorno(addDays(giorno, 7))}>›</button>
+        <button aria-label="Settimana successiva" className="acc" style={{ fontSize: 20, height: 40 }} onClick={() => setGiorno(addDays(giorno, 7))}>›</button>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, margin: '14px 0' }}>
-        <button className="bottone" style={{ flex: 2 }} onClick={() => setNuovo('nuovo')}>+ Appuntamento</button>
-        <button className="bottone bottone-secondario" style={{ flex: 1, fontSize: 15 }} onClick={() => setNuovo('giaFatto')}>Taglio già fatto</button>
+      <div className="sezione etichetta">
+        <span style={{ textTransform: 'capitalize' }}>{format(giorno, 'EEEE d', { locale: it })}</span>
+        {delGiorno.length > 0 && ` · ${delGiorno.length} ${delGiorno.length === 1 ? 'appuntamento' : 'appuntamenti'}`}
       </div>
-
-      <div className="sezione etichetta" style={{ textTransform: 'capitalize' }}>{format(giorno, 'EEEE d MMMM', { locale: it })}</div>
       <div className="glass lista">
         {delGiorno.length === 0 ? (
-          <div className="vuoto">Nessun appuntamento</div>
+          <div className="vuoto">Nessun appuntamento · tocca + per aggiungerne uno</div>
         ) : (
           delGiorno.map((a) => (
             <button className="riga" key={a.id} onClick={() => setScelto(a)}>
               <span className="ora numero">{format(a.inizio, 'HH:mm')}</span>
               <span className="nome">{nome(a.clienteId)}</span>
-              <span className="dx" style={{ color: a.importoCent === 0 ? 'var(--verde)' : undefined }}>
-                {a.stato === 'completato' ? descrizione(a) : a.inizio <= ora ? '● da completare' : ''}
+              <span className="dx" style={{ color: a.importoCent === 0 ? 'var(--verde)' : a.stato === 'programmato' && a.inizio <= ora ? 'var(--acc)' : undefined }}>
+                {a.stato === 'completato' ? descrizione(a) : a.inizio <= ora ? 'da chiudere' : ''}
               </span>
+              <span className="freccia">›</span>
             </button>
           ))
         )}
       </div>
-
-      <Sheet aperto={nuovo !== null} titolo={nuovo === 'giaFatto' ? 'Taglio già fatto' : 'Nuovo appuntamento'} onChiudi={() => setNuovo(null)}>
-        {nuovo && <NuovoAppuntamento key={nuovo} modo={nuovo} giorno={giorno} onChiudi={() => setNuovo(null)} onFesta={onFesta} />}
-      </Sheet>
 
       <Sheet aperto={scelto !== null} titolo={scelto ? `${nome(scelto.clienteId)} · ${format(scelto.inizio, 'HH:mm')}` : ''} onChiudi={chiudiScelto}>
         {scelto && (

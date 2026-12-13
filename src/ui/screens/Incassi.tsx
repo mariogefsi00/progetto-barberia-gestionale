@@ -69,7 +69,7 @@ export default function Incassi({ ora: oraFissa }: { ora?: number }) {
         ))}
       </div>
 
-      <div className="glass-viola" style={{ padding: '16px 18px', marginTop: 12 }}>
+      <div className="glass-acc" style={{ padding: '16px 18px', marginTop: 12 }}>
         <div style={{ fontSize: 13, fontWeight: 600, opacity: 0.85 }}>TOTALE INCASSATO</div>
         <div data-testid="totale" className="numero" style={{ fontSize: 42, fontWeight: 800, letterSpacing: -1.5 }}>
           {formatEuro(s.incassoCent)}

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import App from '../src/App';
 
-test('App mostra il logo GOFFI', () => {
+test('App mostra il logo BARBER', () => {
   render(<App />);
-  expect(screen.getByText('GOFFI')).toBeInTheDocument();
+  expect(screen.getByText('BARBER')).toBeInTheDocument();
 });

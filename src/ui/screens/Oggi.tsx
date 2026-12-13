@@ -25,7 +25,7 @@ export default function Oggi({ onFesta, banner }: Props) {
 
   return (
     <>
-      <div className="glass-viola" style={{ padding: '16px 18px' }}>
+      <div className="glass-acc" style={{ padding: '16px 18px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, fontWeight: 600, opacity: 0.85 }}>
           <span>OGGI · {format(ora, 'EEEE d MMMM', { locale: it })}</span>
           <span className="numero">{stats.tagli} {stats.tagli === 1 ? 'taglio' : 'tagli'}</span>

@@ -9,7 +9,7 @@ export default function Festa({ livello, nome, onFine }: { livello: Livello | nu
   }, [livello, onFine]);
   if (!livello) return null;
   return (
-    <div className="festa glass-viola" role="status">
+    <div className="festa glass-acc" role="status">
       {nome} è diventato {livello.emoji} {livello.nome}!
     </div>
   );

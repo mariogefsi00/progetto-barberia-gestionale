@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { DURATA_MS } from '../../domain/tempo';
 
 interface Props {
+  /** sempre aperto, senza il campo da toccare; mostra solo le ore dalle 6 alle 23 */
+  inline?: boolean;
   giorno: Date;
   valore: number;
   onCambia: (t: number) => void;
@@ -14,8 +16,9 @@ const MINUTI = [0, 15, 30, 45];
 const ORE = Array.from({ length: 24 }, (_, i) => i);
 
 /** Selettore orario a quarti d'ora in stile vetro: griglia delle ore + 4 pillole dei minuti. */
-export default function OrarioPicker({ giorno, valore, onCambia, occupati }: Props) {
-  const [aperto, setAperto] = useState(false);
+export default function OrarioPicker({ giorno, valore, onCambia, occupati, inline }: Props) {
+  const [aperto, setAperto] = useState(!!inline);
+  const ore = inline ? ORE.slice(6) : ORE;
   const v = new Date(valore);
   const ora = v.getHours();
   const minuto = v.getMinutes() - (v.getMinutes() % 15);
@@ -25,15 +28,17 @@ export default function OrarioPicker({ giorno, valore, onCambia, occupati }: Pro
 
   return (
     <div className="picker">
+      {!inline && (
       <button type="button" className="picker-campo" aria-label={`Orario ${format(valore, 'HH:mm')}`} aria-expanded={aperto} onClick={() => setAperto(!aperto)}>
         <span className="picker-icona">🕒</span>
         <span className="numero">{format(valore, 'HH:mm')}</span>
       </button>
+      )}
       {aperto && (
         <div className="picker-pannello glass">
           <div className="etichetta">Ora</div>
           <div className="griglia-ore">
-            {ORE.map((h) => (
+            {ore.map((h) => (
               <button
                 type="button" key={h} aria-label={`Ore ${h}`} aria-pressed={h === ora}
                 className={`chip numero${h === ora ? ' chip-on' : ''}`}
@@ -61,7 +66,9 @@ export default function OrarioPicker({ giorno, valore, onCambia, occupati }: Pro
             })}
           </div>
           {occupato(quando(ora, minuto)) && <div className="picker-avviso">⚠︎ C'è già un appuntamento a quest'ora</div>}
-          <button type="button" className="pill pill-on" style={{ width: '100%', marginTop: 12 }} onClick={() => setAperto(false)}>Fatto</button>
+          {!inline && (
+            <button type="button" className="pill pill-on" style={{ width: '100%', marginTop: 12 }} onClick={() => setAperto(false)}>Fatto</button>
+          )}
         </div>
       )}
     </div>

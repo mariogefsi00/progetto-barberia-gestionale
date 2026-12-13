@@ -18,7 +18,7 @@ test('suggerisce un cliente esistente e lo usa', async () => {
   await userEvent.type(screen.getByLabelText('Cliente'), 'ma');
   await userEvent.click(await screen.findByRole('button', { name: 'Marco' }));
   expect(screen.getByLabelText('Cliente')).toHaveValue('Marco');
-  await userEvent.click(screen.getByRole('button', { name: 'Salva' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Aggiungi' }));
   await screen.findByText(/Appuntamento salvato/);
   const apps = await db.appuntamenti.toArray();
   expect(apps).toHaveLength(1);
@@ -29,13 +29,15 @@ test('suggerisce un cliente esistente e lo usa', async () => {
 
 test('orario di default: prossimo quarto libero', () => {
   render(<NuovoAppuntamento modo="nuovo" ora={ora} onChiudi={onChiudi} />);
-  expect(screen.getByRole('button', { name: /Orario/ })).toHaveTextContent('17:15');
+  expect(screen.getByRole('button', { name: 'Ore 17' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: 'Minuti 15' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByText(/17:15–17:45/)).toBeInTheDocument();
 });
 
 test('nome nuovo crea il cliente', async () => {
   render(<NuovoAppuntamento modo="nuovo" ora={ora} onChiudi={onChiudi} />);
   await userEvent.type(screen.getByLabelText('Cliente'), 'Gianni');
-  await userEvent.click(screen.getByRole('button', { name: 'Salva' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Aggiungi' }));
   await screen.findByText(/Appuntamento salvato/);
   expect((await db.clienti.toArray()).map((c) => c.nome)).toEqual(['Gianni']);
   expect((await db.appuntamenti.toArray())[0].inizio).toBe(new Date(2026, 10, 17, 17, 15).getTime());
@@ -43,13 +45,12 @@ test('nome nuovo crea il cliente', async () => {
 
 test('Salva disabilitato senza nome', () => {
   render(<NuovoAppuntamento modo="nuovo" ora={ora} onChiudi={onChiudi} />);
-  expect(screen.getByRole('button', { name: 'Salva' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Aggiungi' })).toBeDisabled();
 });
 
 test('taglio già fatto: 10 € contanti alle 15:00', async () => {
   render(<NuovoAppuntamento modo="giaFatto" ora={ora} onChiudi={onChiudi} />);
   await userEvent.type(screen.getByLabelText('Cliente'), 'Luca');
-  await userEvent.click(screen.getByRole('button', { name: /Orario/ }));
   await userEvent.click(screen.getByRole('button', { name: 'Ore 15' }));
   await userEvent.click(screen.getByRole('button', { name: 'Minuti 00' }));
   await userEvent.click(screen.getByRole('button', { name: '10 €' }));
@@ -63,7 +64,7 @@ test('taglio già fatto: 10 € contanti alle 15:00', async () => {
 test('dopo Salva propone di condividere su WhatsApp; ✕ chiude senza condividere', async () => {
   render(<NuovoAppuntamento modo="nuovo" ora={ora} onChiudi={onChiudi} />);
   await userEvent.type(screen.getByLabelText('Cliente'), 'Gianni');
-  await userEvent.click(screen.getByRole('button', { name: 'Salva' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Aggiungi' }));
   expect(await screen.findByText(/Appuntamento salvato/)).toBeInTheDocument();
   const wa = screen.getByRole('link', { name: /Condividi su WhatsApp/ }) as HTMLAnchorElement;
   const testo = new URL(wa.href).searchParams.get('text')!;
@@ -73,4 +74,19 @@ test('dopo Salva propone di condividere su WhatsApp; ✕ chiude senza condivider
   expect(onChiudi).not.toHaveBeenCalled();
   await userEvent.click(screen.getByRole('button', { name: 'Non condividere' }));
   expect(onChiudi).toHaveBeenCalled();
+});
+
+test('si passa da Da fare a Già fatto con i segmenti', async () => {
+  render(<NuovoAppuntamento ora={ora} onChiudi={onChiudi} />);
+  expect(screen.getByRole('heading', { name: 'Nuovo appuntamento' })).toBeInTheDocument();
+  await userEvent.click(screen.getByRole('button', { name: 'Già fatto' }));
+  expect(screen.getByRole('heading', { name: 'Taglio già fatto' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Aggiungi' })).toBeNull();
+  expect(screen.getByText('Quanto ha pagato?')).toBeInTheDocument();
+});
+
+test('il calendario è sempre visibile e cambia il giorno', async () => {
+  render(<NuovoAppuntamento ora={ora} onChiudi={onChiudi} />);
+  await userEvent.click(screen.getByRole('button', { name: '20 novembre 2026' }));
+  expect(screen.getByText(/venerdì 20 novembre/i)).toBeInTheDocument();
 });

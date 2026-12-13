@@ -26,8 +26,8 @@ test('la tab bar cambia schermata', async () => {
   expect(screen.getByRole('button', { name: /Oggi/ })).not.toHaveAttribute('aria-current');
 });
 
-test('il logo mostra GOFFI e BARBERSHOP', () => {
+test('il logo mostra BARBER e MANAGER', () => {
   render(<App />);
-  expect(screen.getByText('GOFFI')).toBeInTheDocument();
-  expect(screen.getByText('BARBERSHOP')).toBeInTheDocument();
+  expect(screen.getByText('BARBER')).toBeInTheDocument();
+  expect(screen.getByText('MANAGER')).toBeInTheDocument();
 });

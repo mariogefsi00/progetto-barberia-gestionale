@@ -9,7 +9,7 @@ import Agenda from './ui/screens/Agenda';
 import Incassi from './ui/screens/Incassi';
 import Clienti from './ui/screens/Clienti';
 import Impostazioni from './ui/screens/Impostazioni';
-import BannerBackup from './ui/components/BannerBackup';
+import NuovoAppuntamento from './ui/screens/NuovoAppuntamento';
 import Sheet from './ui/components/Sheet';
 import Accesso from './ui/screens/Accesso';
 import { accedi, sessioneAttiva } from './sync/auth';
@@ -31,6 +31,7 @@ export default function App() {
 function AppDentro() {
   const [tab, setTab] = useState<Tab>('oggi');
   const [impostazioni, setImpostazioni] = useState(false);
+  const [nuovo, setNuovo] = useState(false);
   const [festa, setFesta] = useState<{ livello: Livello; nome: string } | null>(null);
   const onFesta = useCallback((livello: Livello, nome: string) => setFesta({ livello, nome }), []);
   const fineFesta = useCallback(() => setFesta(null), []);
@@ -39,12 +40,15 @@ function AppDentro() {
     <div className="app">
       <Logo onImpostazioni={() => setImpostazioni(true)} />
       <main>
-        {tab === 'oggi' && <Oggi onFesta={onFesta} banner={<BannerBackup />} />}
+        {tab === 'oggi' && <Oggi onFesta={onFesta} />}
         {tab === 'agenda' && <Agenda onFesta={onFesta} />}
         {tab === 'incassi' && <Incassi />}
         {tab === 'clienti' && <Clienti />}
       </main>
-      <TabBar attiva={tab} onCambia={setTab} />
+      <TabBar attiva={tab} onCambia={setTab} onNuovo={() => setNuovo(true)} />
+      <Sheet aperto={nuovo} titolo="Nuovo appuntamento" senzaTesta onChiudi={() => setNuovo(false)}>
+        {nuovo && <NuovoAppuntamento onChiudi={() => setNuovo(false)} onFesta={onFesta} />}
+      </Sheet>
       <Sheet aperto={impostazioni} titolo="Impostazioni" onChiudi={() => setImpostazioni(false)}>
         <Impostazioni />
       </Sheet>

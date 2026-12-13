@@ -3,6 +3,8 @@ import { it } from 'date-fns/locale';
 import { useState } from 'react';
 
 interface Props {
+  /** sempre aperto, senza il campo da toccare (pannello Nuovo appuntamento) */
+  inline?: boolean;
   valore: number;
   /** nuovo istante: giorno scelto con la stessa ora del valore precedente */
   onCambia: (t: number) => void;
@@ -11,8 +13,8 @@ interface Props {
 const GIORNI = ['L', 'M', 'M', 'G', 'V', 'S', 'D'];
 
 /** Calendario mensile in stile vetro. */
-export default function DataPicker({ valore, onCambia }: Props) {
-  const [aperto, setAperto] = useState(false);
+export default function DataPicker({ valore, onCambia, inline }: Props) {
+  const [aperto, setAperto] = useState(!!inline);
   const [mese, setMese] = useState(() => startOfMonth(valore));
   const v = new Date(valore);
   const inizio = startOfWeek(mese, { weekStartsOn: 1 });
@@ -22,11 +24,12 @@ export default function DataPicker({ valore, onCambia }: Props) {
 
   const scegli = (d: Date) => {
     onCambia(new Date(d.getFullYear(), d.getMonth(), d.getDate(), v.getHours(), v.getMinutes()).getTime());
-    setAperto(false);
+    if (!inline) setAperto(false);
   };
 
   return (
     <div className="picker">
+      {!inline && (
       <button
         type="button" className="picker-campo" aria-label={`Giorno ${format(valore, 'd MMMM', { locale: it })}`} aria-expanded={aperto}
         onClick={() => { setMese(startOfMonth(valore)); setAperto(!aperto); }}
@@ -34,6 +37,7 @@ export default function DataPicker({ valore, onCambia }: Props) {
         <span className="picker-icona">📅</span>
         <span style={{ textTransform: 'capitalize' }}>{format(valore, 'EEE d MMM', { locale: it })}</span>
       </button>
+      )}
       {aperto && (
         <div className="picker-pannello glass">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>

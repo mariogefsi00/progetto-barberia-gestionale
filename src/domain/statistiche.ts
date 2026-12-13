@@ -63,3 +63,40 @@ export function statsCliente(apps: Appuntamento[]): { tagli: number; spesoCent: 
     ultimaVisita: fatti.length ? Math.max(...fatti.map((a) => a.inizio)) : null,
   };
 }
+
+/** Stesso tipo di periodo, subito prima: per "oggi" lo stesso giorno della settimana scorsa. */
+function intervalloPrecedente(p: Periodo, ora: number): [number, number] | null {
+  const d = new Date(ora);
+  switch (p) {
+    case 'oggi': {
+      const g = addDays(d, -7);
+      return [startOfDay(g).getTime(), startOfDay(addDays(g, 1)).getTime()];
+    }
+    case 'settimana': {
+      const s = startOfWeek(addDays(d, -7), { weekStartsOn: 1 });
+      return [s.getTime(), startOfDay(addDays(s, 7)).getTime()];
+    }
+    case 'mese': {
+      const s = startOfMonth(addMonths(d, -1));
+      return [s.getTime(), addMonths(s, 1).getTime()];
+    }
+    case 'sempre':
+      return null;
+  }
+}
+
+function incassoTra(apps: Appuntamento[], [da, a]: [number, number]): number {
+  return completati(apps).reduce((t, x) => (x.inizio >= da && x.inizio < a ? t + (x.importoCent ?? 0) : t), 0);
+}
+
+/** Incasso del periodo e del periodo precedente (per il "▲ 12 € vs martedì scorso"). */
+export function confrontoPeriodo(
+  apps: Appuntamento[], p: Periodo, ora: number,
+): { adesso: number; prima: number; delta: number } | null {
+  const ora_ = intervalloPeriodo(p, ora);
+  const prima_ = intervalloPrecedente(p, ora);
+  if (!ora_ || !prima_) return null;
+  const adesso = incassoTra(apps, ora_);
+  const prima = incassoTra(apps, prima_);
+  return { adesso, prima, delta: adesso - prima };
+}

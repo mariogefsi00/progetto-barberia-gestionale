@@ -29,7 +29,7 @@ test('I1: doppio tocco su Salva crea un solo appuntamento', async () => {
   const onChiudi = vi.fn();
   render(<NuovoAppuntamento modo="nuovo" ora={ora} onChiudi={onChiudi} />);
   await userEvent.type(screen.getByLabelText('Cliente'), 'Luca');
-  await userEvent.dblClick(screen.getByRole('button', { name: 'Salva' }));
+  await userEvent.dblClick(screen.getByRole('button', { name: 'Aggiungi' }));
   await screen.findByText(/Appuntamento salvato/);
   await new Promise((r) => setTimeout(r, 50));
   expect(await db.appuntamenti.count()).toBe(1);

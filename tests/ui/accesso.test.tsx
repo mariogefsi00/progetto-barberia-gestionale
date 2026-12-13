@@ -8,7 +8,7 @@ test('accesso riuscito: scarica i dati e poi entra', async () => {
   const sincronizza = vi.fn(() => new Promise<void>((r) => (finisci = r)));
   const onEntrato = vi.fn();
   render(<Accesso accedi={accedi} sincronizza={sincronizza} onEntrato={onEntrato} />);
-  expect(screen.getByText('GOFFI')).toBeInTheDocument();
+  expect(screen.getByText('BARBER')).toBeInTheDocument();
   await userEvent.type(screen.getByLabelText('Email'), 'io@example.com');
   await userEvent.type(screen.getByLabelText('Password'), 'segreta');
   await userEvent.click(screen.getByRole('button', { name: 'Entra' }));
