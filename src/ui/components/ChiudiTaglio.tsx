@@ -10,7 +10,7 @@ interface Props {
   mostraData?: boolean;
 }
 
-/** Taglio passato da chiudere: vetro azzurro con "Nome · ora" e i pulsanti dell'importo su una riga. */
+/** Taglio passato da chiudere: vetro colorato con "Nome · ora" e i pulsanti dell'importo su una riga. */
 export default function ChiudiTaglio({ app, nomeCliente, onFatto, mostraData }: Props) {
   return (
     <div className="glass-acc" style={{ padding: '13px 13px 12px', marginBottom: 10 }}>

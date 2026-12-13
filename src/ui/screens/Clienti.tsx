@@ -68,7 +68,7 @@ export default function Clienti() {
             const d = pos === 1 ? 54 : 44;
             return (
               <button key={c.id} className="glass" aria-label={`${pos}° ${c.nome}, ${c.tagli} tagli`} onClick={() => setAperto(c.id)}
-                style={{ padding: '12px 6px 10px', borderRadius: 18, textAlign: 'center', borderColor: pos === 1 ? 'rgba(90,209,255,.55)' : undefined }}>
+                style={{ padding: '12px 6px 10px', borderRadius: 18, textAlign: 'center', borderColor: pos === 1 ? 'rgba(var(--acc-rgb), .55)' : undefined }}>
                 <span className="avatar" style={{ width: d, height: d, margin: '0 auto', fontSize: d / 3 }}>{iniziali(c.nome)}</span>
                 <span style={{ display: 'block', fontWeight: 600, fontSize: 14, marginTop: 7, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.nome}</span>
                 <span className="numero" style={{ display: 'block', fontSize: 12, color: 'var(--testo-2)' }}>{c.tagli} tagli</span>

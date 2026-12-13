@@ -1,9 +1,11 @@
-/* Barber Manager — azzurro ghiaccio su grafite, liquid glass, stile iOS.
+/* Barber Manager — lavanda notte su grafite, liquid glass, stile iOS.
    Regola unica: ogni forma arrotondata ha la stessa aria intorno al testo. */
 :root {
-  --acc: #5ad1ff;          /* azzurro ghiaccio */
-  --acc-chiaro: #9fe6ff;
-  --acc-testo: #03121a;    /* testo su sfondo azzurro */
+  --acc: #b7a4ff;          /* lavanda */
+  --acc-rgb: 183, 164, 255;
+  --acc-chiaro: #d9ceff;
+  --acc-scuro: #9a84ff;
+  --acc-testo: #160f2e;    /* testo su sfondo lavanda */
   --verde: #30d158;
   --rosso: #ff453a;
   --arancio: #ff9f0a;
@@ -34,17 +36,18 @@ html, body {
   overscroll-behavior-y: none;
 }
 
-/* aloni azzurri dietro il vetro */
+/* aloni colorati dietro il vetro */
 body::before {
   content: '';
   position: fixed;
-  inset: 0;
+  /* più grande dello schermo: copre anche barra di stato e indicatore Home */
+  inset: -120px 0;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(90% 45% at 0% 0%, rgba(20, 120, 170, 0.7), transparent 65%),
-    radial-gradient(70% 35% at 110% 50%, rgba(90, 209, 255, 0.16), transparent 70%),
-    radial-gradient(70% 30% at 0% 100%, rgba(40, 90, 200, 0.22), transparent 70%);
+    radial-gradient(90% 45% at 0% 0%, rgba(78, 52, 170, 0.68), transparent 65%),
+    radial-gradient(70% 35% at 110% 50%, rgba(var(--acc-rgb), 0.14), transparent 70%),
+    radial-gradient(70% 30% at 0% 100%, rgba(120, 60, 170, 0.22), transparent 70%);
 }
 
 button, input, textarea { font: inherit; color: inherit; }
@@ -53,7 +56,9 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 .app {
   position: relative;
   z-index: 1;
-  min-height: var(--altezza, 100dvh);
+  /* Sull'iPhone l'app va a schermo intero solo se la pagina è almeno un filo più alta dello schermo
+     (come succede in Clienti, che è lunga): lo stesso vale ora per tutte le schermate. */
+  min-height: max(calc(var(--altezza, 100dvh) + 1px), 100lvh);
   max-width: 520px;
   margin: 0 auto;
   padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 92px);
@@ -69,13 +74,13 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35);
   border-radius: var(--raggio);
 }
-/* vetro azzurro: per le cose da fare adesso (taglio da chiudere) */
+/* vetro colorato: per le cose da fare adesso (taglio da chiudere) */
 .glass-acc {
-  background: linear-gradient(135deg, rgba(120, 220, 255, 0.42), rgba(90, 209, 255, 0.16) 60%, rgba(90, 209, 255, 0.26));
+  background: linear-gradient(135deg, rgba(205, 192, 255, 0.4), rgba(var(--acc-rgb), 0.15) 60%, rgba(var(--acc-rgb), 0.25));
   -webkit-backdrop-filter: blur(26px) saturate(180%);
   backdrop-filter: blur(26px) saturate(180%);
-  border: 0.5px solid rgba(160, 232, 255, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 28px rgba(90, 209, 255, 0.18);
+  border: 0.5px solid rgba(var(--acc-rgb), 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 28px rgba(var(--acc-rgb), 0.18);
   border-radius: var(--raggio);
 }
 
@@ -156,7 +161,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 .piu {
   width: 62px; height: 62px; margin: -30px auto 0; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  /* stesso azzurro della scritta MANAGER, pieno, senza bagliori */
+  /* stesso colore della scritta MANAGER, pieno, senza bagliori */
   background: var(--acc);
   border: 4px solid #0b0f13;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.45);
@@ -180,7 +185,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 /* ---------- iniziali dei clienti ---------- */
 .avatar {
   flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-weight: 700; color: var(--acc-testo); background: linear-gradient(180deg, var(--acc-chiaro), #4cc3f0);
+  font-weight: 700; color: var(--acc-testo); background: linear-gradient(180deg, var(--acc-chiaro), var(--acc-scuro));
 }
 .avatar-grigio { background: linear-gradient(180deg, #c9d3db, #8c99a5); }
 .barretta { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }

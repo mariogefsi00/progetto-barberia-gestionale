@@ -27,7 +27,7 @@ function Grafico({ dati, ora, mese }: { dati: { giorno: number; cent: number }[]
         return (
           <g key={d.giorno}>
             <rect x={x} y={H - h} width={bw} height={h} rx={Math.min(4, bw / 2)}
-              fill={oggi ? '#5ad1ff' : d.cent === 0 ? 'rgba(255,255,255,.1)' : 'rgba(90,209,255,.38)'}>
+              style={{ fill: oggi ? 'var(--acc)' : d.cent === 0 ? 'rgba(255,255,255,.1)' : 'rgba(var(--acc-rgb), .38)' }}>
               <title>{`${format(d.giorno, 'd MMM', { locale: it })}: ${formatEuro(d.cent)}`}</title>
             </rect>
             {etichetta && (

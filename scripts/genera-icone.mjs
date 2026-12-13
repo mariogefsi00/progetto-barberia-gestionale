@@ -1,4 +1,4 @@
-// Genera le icone dell app (sfondo nero, alone azzurro, B bianca, palo da barbiere).
+// Genera le icone dell app (sfondo nero, alone lavanda, B bianca, palo da barbiere).
 import sharp from 'sharp';
 import { mkdirSync } from 'node:fs';
 
@@ -6,8 +6,8 @@ const svg = (size, pad = 0) => `
 <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
   <defs>
     <radialGradient id="a" cx="25%" cy="15%" r="80%">
-      <stop offset="0" stop-color="#1e8fc4" stop-opacity=".95"/>
-      <stop offset=".55" stop-color="#0b2f44" stop-opacity=".65"/>
+      <stop offset="0" stop-color="#6b4fd8" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#1d1438" stop-opacity=".65"/>
       <stop offset="1" stop-color="#05030a"/>
     </radialGradient>
     <pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
